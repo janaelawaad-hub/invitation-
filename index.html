@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,111 +6,496 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#541d2b">
 <title>Ahmad & Ayda | You're Invited</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500&display=swap');
-:root{--wine:#541d2b;--wine2:#722f40;--cream:#f8f0e5;--gold:#c8a879;--ink:#432b2b}
+
+:root{
+--wine:#541d2b;
+--wine2:#722f40;
+--cream:#f8f0e5;
+--gold:#c8a879;
+--ink:#432b2b;
+}
+
 *{box-sizing:border-box}
+
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--wine);color:var(--cream);font-family:Montserrat, sans-serif;overflow:hidden}
-.site{min-height:100svh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#7c3b49 0,#541d2b 52%,#35131d 100%)}
-.site:before,.site:after{content:"";position:absolute;inset:18px;border:1px solid rgba(200,168,121,.42);pointer-events:none;z-index:4}
-.site:after{inset:25px;border-color:rgba(248,240,229,.12)}
-.glow{position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(226,183,131,.12);filter:blur(75px);top:-100px;left:calc(50% - 170px);pointer-events:none}
-.page{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:62px 32px;opacity:0;visibility:hidden;transform:translateY(18px) scale(.99);transition:opacity .8s ease,transform .8s ease,visibility .8s}
-.page.active{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
-.content{width:min(720px,100%);text-align:center;position:relative;z-index:2}
-.eyebrow{font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:#dfc39e}
-.rule{width:68px;height:1px;background:var(--gold);margin:24px auto}
-.cover-mark{font-family:'Cormorant Garamond',serif;font-size:clamp(58px,12vw,100px);font-weight:400;line-height:.9;color:var(--cream);text-shadow:0 4px 35px #d8b98b44}
-.cover-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(16px,3vw,22px);color:#e3c9a9;margin-top:18px}
-.envelope{width:min(300px,75vw);height:190px;margin:42px auto 28px;position:relative;filter:drop-shadow(0 18px 25px #1b090d66);cursor:pointer;transition:transform .4s}
+
+body{
+margin:0;
+background:var(--wine);
+color:var(--cream);
+font-family:Montserrat,sans-serif;
+overflow:hidden;
+}
+
+.site{
+min-height:100svh;
+position:relative;
+overflow:hidden;
+background:radial-gradient(ellipse at 50% 35%,#7c3b49 0,#541d2b 52%,#35131d 100%);
+}
+
+.site:before,.site:after{
+content:"";
+position:absolute;
+inset:18px;
+border:1px solid rgba(200,168,121,.42);
+pointer-events:none;
+z-index:4;
+}
+
+.site:after{
+inset:25px;
+border-color:rgba(248,240,229,.12);
+}
+
+.glow{
+position:absolute;
+width:340px;
+height:340px;
+border-radius:50%;
+background:rgba(226,183,131,.12);
+filter:blur(75px);
+top:-100px;
+left:calc(50% - 170px);
+pointer-events:none;
+}
+
+.page{
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:62px 32px;
+opacity:0;
+visibility:hidden;
+transform:translateY(18px) scale(.99);
+transition:opacity .8s ease,transform .8s ease,visibility .8s;
+}
+
+.page.active{
+opacity:1;
+visibility:visible;
+transform:translateY(0) scale(1);
+}
+
+.content{
+width:min(720px,100%);
+text-align:center;
+position:relative;
+z-index:2;
+}
+
+.eyebrow{
+font-size:10px;
+letter-spacing:.38em;
+text-transform:uppercase;
+color:#dfc39e;
+}
+
+.rule{
+width:68px;
+height:1px;
+background:var(--gold);
+margin:24px auto;
+}
+
+.cover-mark{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(58px,12vw,100px);
+font-weight:400;
+line-height:.9;
+color:var(--cream);
+text-shadow:0 4px 35px #d8b98b44;
+}
+
+.cover-sub{
+font-family:'Playfair Display',serif;
+font-style:italic;
+font-size:clamp(16px,3vw,22px);
+color:#e3c9a9;
+margin-top:18px;
+}
+
+.envelope{
+width:min(300px,75vw);
+height:190px;
+margin:42px auto 28px;
+position:relative;
+filter:drop-shadow(0 18px 25px #1b090d66);
+cursor:pointer;
+transition:transform .4s;
+}
+
 .envelope:hover{transform:translateY(-5px)}
-.env-body{position:absolute;inset:0;background:linear-gradient(145deg,#f5e8d7,#d9c2a5);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);border-radius:3px}
-.env-fold{position:absolute;inset:0;background:linear-gradient(135deg,#e7d3bc,#c9ad8d);clip-path:polygon(0 0,50% 58%,100% 0)}
-.env-bottom{position:absolute;inset:0;background:linear-gradient(35deg,#d4b99a,#f0e1ce);clip-path:polygon(0 100%,50% 42%,100% 100%)}
-.seal{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:49px;height:49px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a95660,#641f31 70%);border:1px solid #d8b77f;display:grid;place-items:center;color:#f5dfbd;font-family:'Cormorant Garamond';font-size:22px;box-shadow:0 3px 10px #4c1728}
-.open-hint{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#e1c6a5}
-.names{font-family:'Cormorant Garamond',serif;font-size:clamp(54px,11vw,94px);font-weight:500;line-height:.92;margin:24px 0 18px;color:#fff5e8}
-.amp{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:.65em;padding:0 8px}
-.welcome{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(17px,3vw,23px);line-height:1.6;color:#ead9c5}
-.floral{font-size:38px;color:var(--gold);opacity:.8;margin:12px 0}
-.details-card{width:min(500px,100%);margin:28px auto 0;padding:34px 28px 30px;border:1px solid rgba(200,168,121,.7);background:linear-gradient(145deg,rgba(255,247,235,.1),rgba(255,247,235,.035));box-shadow:0 20px 60px #1d091333;backdrop-filter:blur(8px);position:relative}
-.details-card:before{content:"";position:absolute;inset:7px;border:1px solid rgba(200,168,121,.22);pointer-events:none}
-.details-title{font-family:'Playfair Display',serif;font-style:italic;font-size:28px;color:#f6e6d2;margin:0 0 24px}
-.detail{padding:12px 0;border-bottom:1px solid rgba(200,168,121,.22)}
+
+.env-body{
+position:absolute;
+inset:0;
+background:linear-gradient(145deg,#f5e8d7,#d9c2a5);
+clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+border-radius:3px;
+}
+
+.env-fold{
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,#e7d3bc,#c9ad8d);
+clip-path:polygon(0 0,50% 58%,100% 0);
+}
+
+.env-bottom{
+position:absolute;
+inset:0;
+background:linear-gradient(35deg,#d4b99a,#f0e1ce);
+clip-path:polygon(0 100%,50% 42%,100% 100%);
+}
+
+.seal{
+position:absolute;
+left:50%;
+top:56%;
+transform:translate(-50%,-50%);
+width:49px;
+height:49px;
+border-radius:50%;
+background:radial-gradient(circle at 35% 30%,#a95660,#641f31 70%);
+border:1px solid #d8b77f;
+display:grid;
+place-items:center;
+color:#f5dfbd;
+font-family:'Cormorant Garamond';
+font-size:22px;
+box-shadow:0 3px 10px #4c1728;
+}
+
+.open-hint{
+font-size:10px;
+letter-spacing:.25em;
+text-transform:uppercase;
+color:#e1c6a5;
+}
+
+.names{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(54px,11vw,94px);
+font-weight:500;
+line-height:.92;
+margin:24px 0 18px;
+color:#fff5e8;
+}
+
+.amp{
+font-family:'Playfair Display',serif;
+font-style:italic;
+color:var(--gold);
+font-size:.65em;
+padding:0 8px;
+}
+
+.welcome{
+font-family:'Playfair Display',serif;
+font-style:italic;
+font-size:clamp(17px,3vw,23px);
+line-height:1.6;
+color:#ead9c5;
+}
+
+.floral{
+font-size:38px;
+color:var(--gold);
+opacity:.8;
+margin:12px 0;
+}
+
+.details-card{
+width:min(500px,100%);
+margin:28px auto 0;
+padding:34px 28px 30px;
+border:1px solid rgba(200,168,121,.7);
+background:linear-gradient(145deg,rgba(255,247,235,.1),rgba(255,247,235,.035));
+box-shadow:0 20px 60px #1d091333;
+backdrop-filter:blur(8px);
+position:relative;
+}
+
+.details-card:before{
+content:"";
+position:absolute;
+inset:7px;
+border:1px solid rgba(200,168,121,.22);
+pointer-events:none;
+}
+
+.details-title{
+font-family:'Playfair Display',serif;
+font-style:italic;
+font-size:28px;
+color:#f6e6d2;
+margin:0 0 24px;
+}
+
+.detail{
+padding:12px 0;
+border-bottom:1px solid rgba(200,168,121,.22);
+}
+
 .detail:last-child{border:0}
-.detail-label{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#d6b88f;margin-bottom:7px}
-.detail-value{font-family:'Cormorant Garamond',serif;font-size:27px;color:#fff5e8}
-.detail-value.small{font-size:22px}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
-.btn{border:1px solid var(--gold);background:transparent;color:#f7e9d7;padding:13px 24px;min-width:150px;font:500 10px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:.3s}
-.btn.primary{background:var(--cream);color:var(--wine);border-color:var(--cream)}
-.btn:hover{background:var(--gold);color:#35131d;transform:translateY(-2px)}
-.footer-note{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:#d8bea0;margin-top:24px}
-.nav{position:absolute;bottom:42px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:5}
-.dot{width:6px;height:6px;border:1px solid var(--gold);border-radius:50%;padding:0;background:transparent;cursor:pointer}
+
+.detail-label{
+font-size:9px;
+letter-spacing:.3em;
+text-transform:uppercase;
+color:#d6b88f;
+margin-bottom:7px;
+}
+
+.detail-value{
+font-family:'Cormorant Garamond',serif;
+font-size:27px;
+color:#fff5e8;
+}
+
+.actions{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.btn{
+border:1px solid var(--gold);
+background:transparent;
+color:#f7e9d7;
+padding:13px 24px;
+min-width:150px;
+font:500 10px Montserrat,sans-serif;
+letter-spacing:.2em;
+text-transform:uppercase;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn.primary{
+background:var(--cream);
+color:var(--wine);
+border-color:var(--cream);
+}
+
+.btn:hover{
+background:var(--gold);
+color:#35131d;
+transform:translateY(-2px);
+}
+
+.footer-note{
+font-family:'Playfair Display',serif;
+font-style:italic;
+font-size:15px;
+color:#d8bea0;
+margin-top:24px;
+}
+
+.nav{
+position:absolute;
+bottom:42px;
+left:0;
+right:0;
+display:flex;
+justify-content:center;
+gap:10px;
+z-index:5;
+}
+
+.dot{
+width:6px;
+height:6px;
+border:1px solid var(--gold);
+border-radius:50%;
+padding:0;
+background:transparent;
+cursor:pointer;
+}
+
 .dot.active{background:var(--gold)}
-.back{position:absolute;top:42px;left:50%;transform:translateX(-50%);z-index:5;border:0;background:none;color:#d9bd9b;font:10px Montserrat;letter-spacing:.25em;text-transform:uppercase;cursor:pointer}
-@media(max-height:650px){.page{padding-top:45px;padding-bottom:60px}.envelope{margin:22px auto 18px;height:155px}.details-card{margin-top:15px;padding:22px}.detail{padding:8px}.detail-value{font-size:23px}.rule{margin:15px auto}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+.back{
+position:absolute;
+top:42px;
+left:50%;
+transform:translateX(-50%);
+z-index:5;
+border:0;
+background:none;
+color:#d9bd9b;
+font:10px Montserrat;
+letter-spacing:.25em;
+text-transform:uppercase;
+cursor:pointer;
+}
+
+@media(max-height:650px){
+.page{padding-top:45px;padding-bottom:60px}
+.envelope{margin:22px auto 18px;height:155px}
+.details-card{margin-top:15px;padding:22px}
+.detail{padding:8px}
+.detail-value{font-size:23px}
+.rule{margin:15px auto}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+transition:none!important;
+scroll-behavior:auto!important;
+}
+}
 </style>
 </head>
+
 <body>
 <main class="site">
 <div class="glow"></div>
+
+<!-- PAGE 1: COVER -->
 <section class="page active" id="page1" aria-label="Invitation cover">
-  <div class="content">
-    <div class="eyebrow">A celebration of love</div>
-    <div class="rule"></div>
-    <div class="cover-mark">You're<br>Invited</div>
-    <div class="cover-sub">to celebrate a beautiful beginning</div>
-    <div class="envelope" role="button" tabindex="0" aria-label="Open invitation" onclick="goTo(2)" onkeydown="if(event.key==='Enter'||event.key===' ')goTo(2)">
-      <div class="env-body"></div><div class="env-fold"></div><div class="env-bottom"></div><div class="seal">A</div>
-    </div>
-    <div class="open-hint">Open your invitation</div>
-    <div class="rule"></div>
-  </div>
+<div class="content">
+
+<div class="eyebrow">A celebration of love</div>
+<div class="rule"></div>
+
+<div class="cover-mark">
+You're<br>Invited
+</div>
+
+<div class="cover-sub">
+to celebrate a beautiful beginning
+</div>
+
+<div class="envelope"
+role="button"
+tabindex="0"
+aria-label="Open invitation"
+onclick="goTo(2)"
+onkeydown="if(event.key==='Enter'||event.key===' ')goTo(2)">
+
+<div class="env-body"></div>
+<div class="env-fold"></div>
+<div class="env-bottom"></div>
+<div class="seal">A</div>
+</div>
+
+<div class="open-hint">Open your invitation</div>
+<div class="rule"></div>
+
+</div>
 </section>
+
+<!-- PAGE 2: NAMES -->
 <section class="page" id="page2" aria-label="Couple names">
-  <div class="content">
-    <div class="eyebrow">With love and joy</div>
-    <div class="floral">✧ ❦ ✧</div>
-    <div class="names">Ahmad <span class="amp">&</span><br>Ayda</div>
-    <div class="rule"></div>
-    <div class="welcome">Together with our families,<br>we invite you to share in our happiness<br>and celebrate the beginning of our forever.</div>
-    <div class="actions"><button class="btn primary" onclick="goTo(3)">View the details</button></div>
-  </div>
+<div class="content">
+
+<div class="eyebrow">With love and joy</div>
+
+<div class="floral">✧ ❦ ✧</div>
+
+<div class="names">
+Ahmad <span class="amp">&</span><br>Ayda
+</div>
+
+<div class="rule"></div>
+
+<div class="welcome">
+Together with our families,<br>
+we invite you to share in our happiness<br>
+and celebrate the beginning of our forever.
+</div>
+
+<div class="actions">
+<button class="btn primary" onclick="goTo(3)">
+View the details
+</button>
+</div>
+
+</div>
 </section>
+
+<!-- PAGE 3: DETAILS -->
 <section class="page" id="page3" aria-label="Event details">
-  <div class="content">
-    <div class="eyebrow">The celebration</div>
-    <div class="details-card">
-      <h1 class="details-title">A night to remember</h1>
-      <div class="detail"><div class="detail-label">Date</div><div class="detail-value">1 December 2026</div></div>
-      <div class="detail"><div class="detail-label">Day</div><div class="detail-value">Tuesday</div></div>
-      <div class="detail"><div class="detail-label">Venue</div><div class="detail-value">Jumeira Hall</div></div>
-      <div class="detail"><div class="detail-label">Time</div><div class="detail-value">8:00 PM</div></div>
-    </div>
-    <div class="footer-note">Your presence will make our day even more special.</div>
-    <div class="actions">
-      <button class="btn" onclick="goTo(2)">Back</button>
-      <button class="btn primary" onclick="goTo(1)">Return to cover</button>
-    </div>
-  </div>
+<div class="content">
+
+<div class="eyebrow">The celebration</div>
+
+<div class="details-card">
+
+<h1 class="details-title">A night to remember</h1>
+
+<div class="detail">
+<div class="detail-label">Date</div>
+<div class="detail-value">5 December 2026</div>
+</div>
+
+<div class="detail">
+<div class="detail-label">Day</div>
+<div class="detail-value">Saturday</div>
+</div>
+
+<div class="detail">
+<div class="detail-label">Venue</div>
+<div class="detail-value">Jumeira Hall</div>
+</div>
+
+<div class="detail">
+<div class="detail-label">Time</div>
+<div class="detail-value">8:00 PM</div>
+</div>
+
+</div>
+
+<div class="footer-note">
+Your presence will make our day even more special.
+</div>
+
+<div class="actions">
+<button class="btn" onclick="goTo(2)">Back</button>
+<button class="btn primary" onclick="goTo(1)">Return to cover</button>
+</div>
+
+</div>
 </section>
-<button class="back" id="backBtn" onclick="goTo(1)" style="display:none">← Start</button>
+
+<button class="back" id="backBtn"
+onclick="goTo(1)" style="display:none">
+← Start
+</button>
+
 <nav class="nav" aria-label="Invitation pages">
-  <button class="dot active" aria-label="Page 1" onclick="goTo(1)"></button>
-  <button class="dot" aria-label="Page 2" onclick="goTo(2)"></button>
-  <button class="dot" aria-label="Page 3" onclick="goTo(3)"></button>
+<button class="dot active" aria-label="Page 1" onclick="goTo(1)"></button>
+<button class="dot" aria-label="Page 2" onclick="goTo(2)"></button>
+<button class="dot" aria-label="Page 3" onclick="goTo(3)"></button>
 </nav>
+
 </main>
+
 <script>
 function goTo(n){
-  document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('active',i===n-1));
-  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===n-1));
-  document.getElementById('backBtn').style.display=n===1?'none':'block';
+
+document.querySelectorAll('.page').forEach((p,i)=>{
+p.classList.toggle('active',i===n-1);
+});
+
+document.querySelectorAll('.dot').forEach((d,i)=>{
+d.classList.toggle('active',i===n-1);
+});
+
+document.getElementById('backBtn').style.display=
+n===1?'none':'block';
+
 }
 </script>
+
 </body>
 </html>
